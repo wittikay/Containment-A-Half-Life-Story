@@ -29,6 +29,7 @@
       height: 56.25vw;
       transform: translate(-50%, -50%);
       font-size: 4.2vw;
+      overflow: hidden;
     }
 
     @media (min-aspect-ratio: 16/9) {
@@ -44,6 +45,31 @@
       width: 100%;
       height: 100%;
     }
+
+    .city-logo {
+      position: absolute;
+      top: 33.333%;
+      left: 50%;
+      height: 218%;
+      width: auto;
+      /* The emblem sits slightly right and below the center of its SVG canvas. */
+      transform: translate(-53.37%, -52.49%);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    /* Redraw the helmet, figures, and footer over the logo. */
+    .foreground {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("./containment-cover-4k.png") center / 100% 100% no-repeat;
+      -webkit-mask: url("./cover-foreground.svg") center / 100% 100% no-repeat;
+      mask: url("./cover-foreground.svg") center / 100% 100% no-repeat;
+    }
+
+    .artwork[hidden] ~ .city-logo,
+    .artwork[hidden] ~ .foreground { display: none; }
 
     /* Text fallback for a missing cover; the full-resolution artwork includes the title. */
     .wordmark {
@@ -111,6 +137,8 @@
       <span class="wordmark-name" aria-hidden="true">CONT<span class="lambda">λ</span>INMENT:</span>
       <span class="wordmark-story" aria-hidden="true"><span class="lambda">λ</span> H<span class="lambda">λ</span>LF-LIFE STORY</span>
     </h1>
+    <img class="city-logo" src="./city83.svg" alt="" aria-hidden="true">
+    <div class="foreground" aria-hidden="true"></div>
     <p class="status" id="status" role="status" aria-live="polite">Connecting to Containment…</p>
   </main>
 
