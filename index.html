@@ -116,13 +116,13 @@
 </head>
 <body>
   <main class="cover">
-    <img class="artwork" id="artwork" src="./containment-loading-v4-background.png"
+    <img class="artwork" id="artwork" src="./containment-loading-v5-background.png"
          alt="A glowing Overwatch helmet above infected creatures chasing a fleeing citizen">
     <h1 class="wordmark" aria-label="Containment: A Half-Life Story">
       <span class="wordmark-name" aria-hidden="true">CONT<span class="lambda">λ</span>INMENT:</span>
       <span class="wordmark-story" aria-hidden="true"><span class="lambda">λ</span> H<span class="lambda">λ</span>LF-LIFE STORY</span>
     </h1>
-    <img class="figures" id="figures" src="./containment-loading-v4-figures.svg" alt="">
+    <img class="figures" id="figures" src="./containment-loading-v5-figures.svg" alt="">
     <p class="status" id="status" role="status" aria-live="polite">Connecting to Containment…</p>
   </main>
 
@@ -138,20 +138,12 @@
       var figures = document.getElementById("figures");
 
       function showFallbackCover() {
+        artwork.hidden = true;
         figures.hidden = true;
-        if (artwork.getAttribute("src") === "./containment-loading-v3-4k.png") {
-          artwork.hidden = true;
-        } else {
-          artwork.src = "./containment-loading-v3-4k.png";
-        }
       }
 
-      artwork.addEventListener("error", function () {
-        showFallbackCover();
-      });
-      figures.addEventListener("error", function () {
-        if (!this.hidden) showFallbackCover();
-      });
+      artwork.addEventListener("error", showFallbackCover);
+      figures.addEventListener("error", showFallbackCover);
       if ((artwork.complete && !artwork.naturalWidth)
         || (figures.complete && !figures.naturalWidth)) showFallbackCover();
     }());
