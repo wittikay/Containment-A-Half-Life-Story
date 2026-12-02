@@ -46,16 +46,6 @@
       height: 100%;
     }
 
-    .figures {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .artwork[hidden] ~ .figures, .figures[hidden] { display: none; }
-
     /* Text fallback for a missing cover. The cover includes the title. */
     .wordmark {
       position: absolute;
@@ -116,13 +106,12 @@
 </head>
 <body>
   <main class="cover">
-    <img class="artwork" id="artwork" src="./containment-loading-v5-background.png"
+    <img class="artwork" id="artwork" src="./containment-loading-v6-cover.png"
          alt="A glowing Overwatch helmet above infected creatures chasing a fleeing citizen">
     <h1 class="wordmark" aria-label="Containment: A Half-Life Story">
       <span class="wordmark-name" aria-hidden="true">CONT<span class="lambda">λ</span>INMENT:</span>
       <span class="wordmark-story" aria-hidden="true"><span class="lambda">λ</span> H<span class="lambda">λ</span>LF-LIFE STORY</span>
     </h1>
-    <img class="figures" id="figures" src="./containment-loading-v5-figures.svg" alt="">
     <p class="status" id="status" role="status" aria-live="polite">Connecting to Containment…</p>
   </main>
 
@@ -135,17 +124,12 @@
       };
 
       var artwork = document.getElementById("artwork");
-      var figures = document.getElementById("figures");
-
       function showFallbackCover() {
         artwork.hidden = true;
-        figures.hidden = true;
       }
 
       artwork.addEventListener("error", showFallbackCover);
-      figures.addEventListener("error", showFallbackCover);
-      if ((artwork.complete && !artwork.naturalWidth)
-        || (figures.complete && !figures.naturalWidth)) showFallbackCover();
+      if (artwork.complete && !artwork.naturalWidth) showFallbackCover();
     }());
   </script>
 </body>
