@@ -30,6 +30,7 @@
       transform: translate(-50%, -50%);
       font-size: 4.2vw;
       overflow: hidden;
+      background: #000 url("./containment-loading-v5-background.png") center / 100% 100% no-repeat;
     }
 
     @media (min-aspect-ratio: 16/9) {
@@ -44,10 +45,9 @@
       display: block;
       width: 100%;
       height: 100%;
-      background: #000 url("./containment-loading-v5-background.png") center / 100% 100% no-repeat;
     }
 
-    /* Text fallback for a missing cover. The cover includes the title. */
+    /* Covers the old lettering baked into the artwork. */
     .wordmark {
       position: absolute;
       bottom: 0;
@@ -58,7 +58,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f5b638;
+      background: #f5b637;
       color: #151309;
       font-size: inherit;
       font-weight: 700;
@@ -66,12 +66,15 @@
       white-space: nowrap;
     }
 
-    .artwork:not([hidden]) + .wordmark { opacity: 0; }
     .artwork[hidden] { visibility: hidden; }
 
-    .wordmark-name {
-      letter-spacing: 0.12em;
+    .wordmark-image {
+      display: block;
+      width: 6.65em;
+      height: auto;
     }
+
+    .wordmark-separator { margin-left: 0.08em; }
 
     .wordmark-story {
       margin-left: 0.54em;
@@ -110,7 +113,9 @@
     <img class="artwork" id="artwork" src="./containment-loading-v30-cover.png"
          alt="A glowing Overwatch helmet above City 83, where a Hazmat Cleanup Worker swings a crowbar toward the infestation">
     <h1 class="wordmark" aria-label="Containment: A Half-Life Story">
-      <span class="wordmark-name" aria-hidden="true">CONT<span class="lambda">λ</span>INMENT:</span>
+      <img class="wordmark-image" src="./containment-wordmark.svg" width="365" height="35"
+           alt="Containment" aria-hidden="true">
+      <span class="wordmark-separator" aria-hidden="true">:</span>
       <span class="wordmark-story" aria-hidden="true"><span class="lambda">λ</span> H<span class="lambda">λ</span>LF-LIFE STORY</span>
     </h1>
     <p class="status" id="status" role="status" aria-live="polite">Connecting to Containment…</p>
