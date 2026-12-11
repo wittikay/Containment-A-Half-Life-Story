@@ -74,7 +74,22 @@
       height: auto;
     }
 
-    .wordmark-separator { margin-left: 0.08em; }
+    .wordmark-separator {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 0.40em;
+      margin-left: 0.14em;
+    }
+
+    .wordmark-separator::before,
+    .wordmark-separator::after {
+      content: "";
+      width: 0.14em;
+      height: 0.14em;
+      border-radius: 50%;
+      background: currentColor;
+    }
 
     .wordmark-story {
       margin-left: 0.54em;
@@ -115,7 +130,7 @@
     <h1 class="wordmark" aria-label="Containment: A Half-Life Story">
       <img class="wordmark-image" src="./containment-wordmark.svg" width="365" height="35"
            alt="Containment" aria-hidden="true">
-      <span class="wordmark-separator" aria-hidden="true">:</span>
+      <span class="wordmark-separator" aria-hidden="true"></span>
       <span class="wordmark-story" aria-hidden="true"><span class="lambda">λ</span> H<span class="lambda">λ</span>LF-LIFE STORY</span>
     </h1>
     <p class="status" id="status" role="status" aria-live="polite">Connecting to Containment…</p>
